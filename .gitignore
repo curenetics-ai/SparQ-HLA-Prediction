@@ -25,3 +25,9 @@ data/reference/netmhcpan41/NetMHCpan_train.tar.gz
 
 # CALIS: individual files are tracked; avoid duplicate bundle
 CALIS_Cleavage_Dataset_Package.zip
+# Redundant distribution archives:
+# Individual research files, datasets and reports are retained.
+NetMHCpan41_BA_Benchmark_Results.zip
+NetMHCpan41_PDF_Extraction_Package.zip
+SparQ_Week2_GitHub_Update.zip
+netmhcpan41_ba_target_pairs.zip

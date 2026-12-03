@@ -1,0 +1,6 @@
+﻿component,configuration
+amino_acid_embedding,22 x 16
+allele_embedding,94 x 16; index 0 is unknown allele
+sequence_features,N/C terminal 12 positions each; full-sequence AA composition; log-normalised length
+hidden_layers,"64, 32; GELU; dropout=0.25"
+output,single binding logit; sigmoid probability; threshold=0.5

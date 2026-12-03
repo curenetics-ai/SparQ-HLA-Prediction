@@ -1,0 +1,90 @@
+{
+  "project": "SparQ-HLA-Prediction",
+  "model_name": "parallel-kernel 1D CNN for HLA class I binding",
+  "prediction_target": "Binary outcomes from experimentally measured peptide-HLA binding assays",
+  "not_prediction_targets": [
+    "natural peptide presentation / HLA-eluted ligand detection",
+    "T-cell immunogenicity",
+    "clinical immunotherapy response"
+  ],
+  "training_file": "data\\processed\\binding\\iedb_2chain_train.csv",
+  "training_sha256": "3978ce107c1bc667d60bbb5629c73c21aba788c230a39663dedd0855353e0e02",
+  "training_rows": 25942,
+  "training_unique_peptides": 11541,
+  "training_alleles": 93,
+  "training_positives": 9345,
+  "training_negatives": 16597,
+  "holdout_file": "data\\processed\\binding\\iedb_2chain_holdout_netmhcpan_disjoint.csv",
+  "holdout_sha256": "4060de901aaee2a62779d4fca0e5d213321e8fba435310792d8109737600751a",
+  "holdout_rows": 3299,
+  "holdout_unique_peptides": 2198,
+  "holdout_alleles": 78,
+  "holdout_positives": 1847,
+  "holdout_negatives": 1452,
+  "shared_train_holdout_peptide_sequences": 0,
+  "unseen_holdout_alleles": [
+    "HLA-B*51:02"
+  ],
+  "max_sequence_length": 31,
+  "cross_validation": {
+    "method": "StratifiedGroupKFold",
+    "outer_folds": 5,
+    "group": "peptide sequence",
+    "inner_validation": "5-fold StratifiedGroupKFold split within each outer-training fold; used only for early stopping",
+    "selection_metric": "average_precision",
+    "architecture_tuning": "None; predeclared compact pilot architecture",
+    "outer_cv_mean_average_precision": 0.7089951917301505,
+    "outer_cv_sd_average_precision": 0.013505504169065352,
+    "outer_cv_mean_roc_auc": 0.8089816749283425,
+    "outer_cv_sd_roc_auc": 0.009060224220499192,
+    "inner_best_epochs": [
+      5,
+      7,
+      10,
+      4,
+      5
+    ],
+    "final_refit_epochs": 5
+  },
+  "architecture": {
+    "model_name": "parallel_kernel_1d_cnn",
+    "aa_embedding_dim": 24,
+    "allele_embedding_dim": 12,
+    "conv_filters": 32,
+    "kernel_sizes": [
+      3,
+      5,
+      7
+    ],
+    "hidden_dim": 96,
+    "dropout": 0.25,
+    "max_sequence_length": 31,
+    "parameter_count": 39961
+  },
+  "optimisation": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "max_epochs": 30,
+    "early_stopping_patience": 5,
+    "dropout": 0.25,
+    "loss": "BCEWithLogitsLoss",
+    "gradient_norm_clip": 5.0,
+    "threshold": 0.5
+  },
+  "parameter_count": 39961,
+  "software_versions": {
+    "python": "3.13.14",
+    "pytorch": "2.15.0+cpu",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "device": "cpu",
+  "seed": 42,
+  "model_file": "models\\binding\\classical_binding_cnn.pt",
+  "created_at_utc": "2026-12-03T07:16:01.754446+00:00",
+  "runtime_seconds": 144.11,
+  "scientific_note": "The model predicts measured peptide-HLA binding labels only. It does not predict natural presentation or T-cell immunogenicity. Pooled metrics are descriptive; per-allele metrics and support counts should be reviewed. HLA alleles absent from training map to the reserved unknown-allele embedding and are not evidence of reliable unseen-allele generalisation."
+}

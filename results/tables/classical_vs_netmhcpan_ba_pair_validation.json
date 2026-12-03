@@ -1,0 +1,20 @@
+{
+  "comparison": "SparQ classical HLA-I measured-binding model vs NetMHCpan 4.1b BA",
+  "netmhcpan_input": "data\\processed\\binding\\netmhcpan41_ba_target_pair_predictions.csv",
+  "classical_input": "results\\predictions\\classical_binding_holdout_predictions_netmhcpan_common.csv",
+  "matching_keys": [
+    "hla_allele",
+    "peptide"
+  ],
+  "pair_validation": "exact one-to-one key match required; experimental labels and locus must agree",
+  "matched_pairs": 3285,
+  "unique_alleles": 78,
+  "unique_peptides": 2184,
+  "positives": 1837,
+  "negatives": 1448,
+  "netmhcpan_continuous_score": "-rank_ba_percent (higher is stronger predicted binding)",
+  "netmhcpan_binary_threshold": "rank_ba_percent <= 2.0 (weak or strong binder)",
+  "classical_binary_threshold": "predicted_probability >= 0.5",
+  "threshold_comparison_caveat": "The binary thresholds are different operating rules; compare ROC-AUC and average precision as the primary threshold-free metrics.",
+  "biological_scope": "Experimentally measured peptide-HLA binding; not natural presentation or T-cell immunogenicity."
+}

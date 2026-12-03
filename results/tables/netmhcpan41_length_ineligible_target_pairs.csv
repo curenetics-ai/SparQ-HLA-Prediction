@@ -1,0 +1,15 @@
+﻿hla_allele,netmhcpan_allele,peptide,peptide_length,binary_label,source_csv_row,exclusion_reason
+HLA-A*02:01,HLA-A02:01,DFSQFSR,7,1,236,peptide_length_below_minimum_8
+HLA-A*02:01,HLA-A02:01,VMEYLPL,7,1,1279,peptide_length_below_minimum_8
+HLA-A*02:01,HLA-A02:01,VMEYVPL,7,1,1280,peptide_length_below_minimum_8
+HLA-A*02:01,HLA-A02:01,VQALLTI,7,0,1287,peptide_length_below_minimum_8
+HLA-A*02:01,HLA-A02:01,YLLEMLW,7,1,1360,peptide_length_below_minimum_8
+HLA-A*11:01,HLA-A11:01,AIFXTK,6,1,1609,peptide_length_below_minimum_8
+HLA-A*11:01,HLA-A11:01,SCPLSK,6,0,1716,peptide_length_below_minimum_8
+HLA-B*07:02,HLA-B07:02,PIFIRRL,7,1,2351,peptide_length_below_minimum_8
+HLA-B*27:05,HLA-B27:05,RRIYDLI,7,1,2625,peptide_length_below_minimum_8
+HLA-B*46:01,HLA-B46:01,HLAAQGM,7,0,2821,peptide_length_below_minimum_8
+HLA-B*54:01,HLA-B54:01,LPSDFFP,7,1,2864,peptide_length_below_minimum_8
+HLA-B*58:01,HLA-B58:01,GQVVTIW,7,1,2915,peptide_length_below_minimum_8
+HLA-C*08:01,HLA-C08:01,LGFVFTL,7,0,3249,peptide_length_below_minimum_8
+HLA-C*12:02,HLA-C12:02,SGLSIVM,7,1,3283,peptide_length_below_minimum_8

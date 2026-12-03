@@ -1,0 +1,72 @@
+{
+  "project": "SparQ-HLA-Prediction",
+  "model_name": "classical HLA class I binding logistic regression baseline",
+  "prediction_target": "Binary outcomes from experimentally measured peptide-HLA binding assays",
+  "not_prediction_targets": [
+    "natural peptide presentation / HLA-eluted ligand detection",
+    "T-cell immunogenicity",
+    "clinical immunotherapy response"
+  ],
+  "algorithm": "LogisticRegression with L2 regularisation",
+  "solver": "lbfgs",
+  "l1_ratio": 0.0,
+  "features": "Amino-acid composition; N/C-terminal position-specific amino-acid indicators; peptide length; HLA allele identity; allele-by-position/residue interactions; allele-by-length interactions.",
+  "training_file": "data\\processed\\binding\\iedb_2chain_train.csv",
+  "training_sha256": "3978ce107c1bc667d60bbb5629c73c21aba788c230a39663dedd0855353e0e02",
+  "training_rows": 25942,
+  "training_unique_peptides": 11541,
+  "training_alleles": 93,
+  "training_positives": 9345,
+  "training_negatives": 16597,
+  "holdout_file": "data\\processed\\binding\\iedb_2chain_holdout_netmhcpan_disjoint.csv",
+  "holdout_sha256": "4060de901aaee2a62779d4fca0e5d213321e8fba435310792d8109737600751a",
+  "holdout_rows": 3299,
+  "holdout_unique_peptides": 2198,
+  "holdout_alleles": 78,
+  "holdout_positives": 1847,
+  "holdout_negatives": 1452,
+  "shared_train_holdout_peptide_sequences": 0,
+  "cross_validation": {
+    "method": "StratifiedGroupKFold",
+    "folds": 5,
+    "groups": "peptide sequence",
+    "shuffle": true,
+    "seed": 42,
+    "scoring": "average_precision",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "class_weight_grid": [
+      null,
+      "balanced"
+    ],
+    "best_parameters": {
+      "C": 0.1,
+      "class_weight": null
+    },
+    "best_mean_average_precision": 0.8510628281954957
+  },
+  "classifier_settings": {
+    "regularisation": "L2",
+    "l1_ratio": 0.0,
+    "solver": "lbfgs",
+    "max_iter": 5000,
+    "probability_threshold": 0.5
+  },
+  "software_versions": {
+    "python": "3.13.14",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "convergence_warnings": [],
+  "model_file": "models\\binding\\classical_binding_logistic_regression.joblib",
+  "holdout_predictions": "results\\predictions\\classical_binding_holdout_predictions.csv",
+  "netmhcpan_common_predictions": "results\\predictions\\classical_binding_holdout_predictions_netmhcpan_common.csv",
+  "created_at_utc": "2026-12-02T11:14:50.804516+00:00",
+  "scientific_note": "This model predicts measured HLA binding outcomes only. It is not a natural peptide presentation or T-cell immunogenicity model. Pooled metrics are descriptive; per-allele metrics with support counts are primary."
+}

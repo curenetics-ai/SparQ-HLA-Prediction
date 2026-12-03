@@ -1,0 +1,78 @@
+{
+  "project": "SparQ-HLA-Prediction",
+  "model_name": "classical HLA class I binding neural-network baseline (embedding MLP)",
+  "prediction_target": "Binary outcomes from experimentally measured peptide-HLA binding assays",
+  "not_prediction_targets": [
+    "natural peptide presentation / HLA-eluted ligand detection",
+    "T-cell immunogenicity",
+    "clinical immunotherapy response"
+  ],
+  "architecture": "Amino-acid embedding for N/C terminal residue tokens + HLA allele embedding + global amino-acid composition + log-normalised length -> two-hidden-layer MLP",
+  "training_file": "data\\processed\\binding\\iedb_2chain_train.csv",
+  "training_sha256": "3978ce107c1bc667d60bbb5629c73c21aba788c230a39663dedd0855353e0e02",
+  "training_rows": 25942,
+  "training_unique_peptides": 11541,
+  "training_alleles": 93,
+  "training_positive": 9345,
+  "training_negative": 16597,
+  "holdout_file": "data\\processed\\binding\\iedb_2chain_holdout_netmhcpan_disjoint.csv",
+  "holdout_sha256": "4060de901aaee2a62779d4fca0e5d213321e8fba435310792d8109737600751a",
+  "holdout_rows": 3299,
+  "holdout_unique_peptides": 2198,
+  "holdout_alleles": 78,
+  "holdout_positive": 1847,
+  "holdout_negative": 1452,
+  "shared_train_holdout_peptide_sequences": 0,
+  "unseen_holdout_alleles": [
+    "HLA-B*51:02"
+  ],
+  "cross_validation": {
+    "outer_method": "5-fold StratifiedGroupKFold",
+    "grouping": "peptide sequence",
+    "inner_method": "5-fold StratifiedGroupKFold; first valid grouped split for early stopping",
+    "selection_metric": "mean outer-fold average precision",
+    "hidden_dim_candidates": [
+      64,
+      128
+    ],
+    "dropout": 0.25,
+    "best_hidden_dim": 64,
+    "fold_mean_average_precision_by_hidden_dim": {
+      "64": 0.7747131804012765,
+      "128": 0.7683961243667841
+    },
+    "fold_sd_average_precision_by_hidden_dim": {
+      "64": 0.007021520712055979,
+      "128": 0.013553507369972278
+    },
+    "selected_final_epoch_count": 12,
+    "final_epoch_rule": "median of fold-specific inner-validation early-stopping epochs for selected hidden dimension"
+  },
+  "hyperparameters": {
+    "embedding_dim": 16,
+    "hidden_dim": 64,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "max_epochs_cv": 40,
+    "early_stopping_patience": 6,
+    "loss": "BCEWithLogitsLoss",
+    "optimizer": "AdamW",
+    "probability_threshold": 0.5
+  },
+  "device": "cpu",
+  "software_versions": {
+    "python": "3.13.14",
+    "pytorch": "2.15.0+cpu",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "model_file": "models\\binding\\classical_binding_mlp.pt",
+  "full_holdout_predictions": "results/predictions/neural_binding_holdout_predictions.csv",
+  "netmhcpan_common_predictions": "results/predictions/neural_binding_holdout_predictions_netmhcpan_common.csv",
+  "created_at_utc": "2026-12-02T16:34:53.670054+00:00",
+  "runtime_seconds": 296.74,
+  "scientific_note": "This model predicts measured HLA binding outcomes only. It does not predict natural presentation, T-cell immunogenicity or clinical response. Peptide sequence groups, not individual rows, are held together in CV; holdout is evaluated only after all selection is complete."
+}

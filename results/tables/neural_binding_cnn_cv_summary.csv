@@ -1,0 +1,2 @@
+﻿model,folds,mean_grouped_cv_average_precision,sd_grouped_cv_average_precision,mean_grouped_cv_roc_auc,sd_grouped_cv_roc_auc,median_inner_best_epoch,inner_best_epochs,architecture_tuning
+parallel_kernel_1d_cnn,5,0.7089951917301505,0.013505504169065352,0.8089816749283425,0.009060224220499192,5,5;7;10;4;5,None; predeclared pilot architecture

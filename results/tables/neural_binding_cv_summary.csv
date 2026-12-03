@@ -1,0 +1,3 @@
+﻿hidden_dim,dropout,folds,mean_outer_cv_average_precision,sd_outer_cv_average_precision,mean_outer_cv_roc_auc,median_early_stopping_epoch,selected
+64,0.25,5,0.7747131804012765,0.007021520712055979,0.852581185818375,12,True
+128,0.25,5,0.7683961243667841,0.013553507369972278,0.8507527218037877,19,False

@@ -1,0 +1,53 @@
+{
+  "comparison": "NetMHCpan 4.1b BA vs SparQ logistic regression, MLP and 1D-CNN",
+  "matching_keys": [
+    "hla_allele",
+    "peptide"
+  ],
+  "reference_rows": 3285,
+  "reference_alleles": 78,
+  "reference_unique_peptides": 2184,
+  "reference_positives": 1837,
+  "reference_negatives": 1448,
+  "candidates": [
+    {
+      "valid": true,
+      "candidate": "Logistic_regression",
+      "reference_rows": 3285,
+      "candidate_rows": 3285,
+      "missing_or_extra_pairs": 0,
+      "label_mismatches": 0,
+      "locus_mismatches": 0,
+      "examples": []
+    },
+    {
+      "valid": true,
+      "candidate": "MLP",
+      "reference_rows": 3285,
+      "candidate_rows": 3285,
+      "missing_or_extra_pairs": 0,
+      "label_mismatches": 0,
+      "locus_mismatches": 0,
+      "examples": []
+    },
+    {
+      "valid": true,
+      "candidate": "1D_CNN",
+      "reference_rows": 3285,
+      "candidate_rows": 3285,
+      "missing_or_extra_pairs": 0,
+      "label_mismatches": 0,
+      "locus_mismatches": 0,
+      "examples": []
+    }
+  ],
+  "validation_rule": "Each SparQ prediction file must have exactly the same one-to-one allele-peptide pairs, loci and experimental labels as the NetMHCpan BA target table.",
+  "threshold_note": "NetMHCpan class threshold is %Rank_BA <= 2.0; SparQ model threshold is probability >= 0.5. ROC-AUC and average precision are primary threshold-free comparisons; binary metrics are descriptive.",
+  "biological_scope": "Experimentally measured peptide-HLA binding only; not natural antigen presentation or T-cell immunogenicity.",
+  "status": "PASS",
+  "exact_pairs_matched": 3285,
+  "unique_alleles": 78,
+  "unique_peptides": 2184,
+  "positives": 1837,
+  "negatives": 1448
+}

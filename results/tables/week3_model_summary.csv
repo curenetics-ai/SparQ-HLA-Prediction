@@ -1,0 +1,5 @@
+﻿model,n,positives,negatives,roc_auc,average_precision,balanced_accuracy
+NetMHCpan 4.1b BA,3285,1837,1448,0.8456,0.8727,0.759
+Logistic regression,3285,1837,1448,0.8729,0.8902,0.7965
+MLP,3285,1837,1448,0.8456,0.8736,0.7721
+1D-CNN,3285,1837,1448,0.8193,0.8326,0.7422

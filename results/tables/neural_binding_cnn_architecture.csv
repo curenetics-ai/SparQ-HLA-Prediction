@@ -1,0 +1,8 @@
+﻿component,configuration,parameter_count
+amino_acid_embedding,vocab=22; dim=24,528
+allele_embedding,alleles=93 + unknown; dim=12,1128
+conv1d_kernel_3,in=24; out=32; kernel=3,2336
+conv1d_kernel_5,in=24; out=32; kernel=5,3872
+conv1d_kernel_7,in=24; out=32; kernel=7,5408
+dense_head,input=226; hidden=96,26689
+TOTAL,All trainable parameters in the final full-training model,39961

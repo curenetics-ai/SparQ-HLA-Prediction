@@ -1,0 +1,72 @@
+{
+  "project": "SparQ-HLA-Prediction",
+  "predictor": "NetMHCpan 4.1",
+  "execution_route": "DTU hosted NetMHCpan-4.1 web server; no local WSL executable detected",
+  "server_url": "https://services.healthtech.dtu.dk/services/NetMHCpan-4.1/",
+  "version_note": "Current DTU NetMHCpan-4.1 service, updated 2020-07-28 according to the DTU service page. Do not confuse this with the earlier 4.1a service.",
+  "local_prediction_parameter_files": "Not present in this project. NetMHCpan_train contains reference training datasets and the allele mapping file, not the predictor executable and its installed prediction parameter files. The hosted server model files are not directly inspectable.",
+  "mode": "Binding Affinity (BA) predictions enabled",
+  "input_format": "PEPTIDE, one peptide sequence per line",
+  "min_peptide_length": 8,
+  "max_peptide_length": 20000,
+  "max_peptide_sequences_per_submission": 500,
+  "max_alleles_per_submission": 20,
+  "strong_binder_rank_threshold_percent": 0.5,
+  "weak_binder_rank_threshold_percent": 2.0,
+  "rank_filter_threshold": -99,
+  "primary_output_to_use": "BA-specific percentile rank (%Rank_BA)",
+  "additional_outputs_to_retain": [
+    "BA prediction score",
+    "predicted affinity (nM)"
+  ],
+  "official_allele_list_url": "https://services.healthtech.dtu.dk/services/NetMHCpan-4.1/allele.list",
+  "official_allele_list_file": "data\\reference\\netmhcpan41\\allele.list",
+  "official_allele_list_sha256": "09167ed2e1f372ae732b978e36e7000a15c85cef2d9eae6c484012f3467b8e18",
+  "source_holdout_file": "data\\processed\\binding\\iedb_2chain_holdout_netmhcpan_disjoint.csv",
+  "source_holdout_sha256": "4060de901aaee2a62779d4fca0e5d213321e8fba435310792d8109737600751a",
+  "source_holdout_pair_rows": 3299,
+  "source_holdout_unique_peptides": 2198,
+  "length_eligible_pair_rows": 3285,
+  "length_ineligible_pair_rows": 14,
+  "length_eligible_unique_peptides": 2184,
+  "holdout_alleles": 78,
+  "supported_alleles_with_eligible_rows": 78,
+  "unsupported_alleles": 0,
+  "unsupported_allele_target_pair_rows": 0,
+  "supported_target_pair_rows": 3285,
+  "submission_jobs": 8,
+  "target_pairs_assigned_to_jobs": 3285,
+  "cross_product_pairs_requested_by_server": 47286,
+  "locus_summary": {
+    "HLA-A": {
+      "holdout_pair_rows_all_lengths": 2240,
+      "length_eligible_pair_rows": 2233,
+      "length_ineligible_pair_rows": 7,
+      "supported_target_pair_rows": 2233,
+      "unsupported_allele_pair_rows": 0,
+      "alleles_in_holdout": 23,
+      "unique_length_eligible_peptides": 1721
+    },
+    "HLA-B": {
+      "holdout_pair_rows_all_lengths": 750,
+      "length_eligible_pair_rows": 745,
+      "length_ineligible_pair_rows": 5,
+      "supported_target_pair_rows": 745,
+      "unsupported_allele_pair_rows": 0,
+      "alleles_in_holdout": 39,
+      "unique_length_eligible_peptides": 452
+    },
+    "HLA-C": {
+      "holdout_pair_rows_all_lengths": 309,
+      "length_eligible_pair_rows": 307,
+      "length_ineligible_pair_rows": 2,
+      "supported_target_pair_rows": 307,
+      "unsupported_allele_pair_rows": 0,
+      "alleles_in_holdout": 16,
+      "unique_length_eligible_peptides": 210
+    }
+  },
+  "interpretation_note": "Rows below 8 aa or above 20,000 aa are reported as length-ineligible, not as unsupported alleles or failed predictions. They remain in the original evaluation holdout and are excluded only from this server run.",
+  "batch_note": "Each server submission predicts the cross-product of its peptide list and allele list. During consolidation, retain only pairs listed in that job's target_pairs.csv; ignore non-target cross-product pairs.",
+  "prepared_at_utc": "2026-11-26T12:03:54.453081+00:00"
+}
