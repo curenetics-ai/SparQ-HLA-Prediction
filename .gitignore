@@ -31,3 +31,20 @@ NetMHCpan41_BA_Benchmark_Results.zip
 NetMHCpan41_PDF_Extraction_Package.zip
 SparQ_Week2_GitHub_Update.zip
 netmhcpan41_ba_target_pairs.zip
+
+# NetChop is LICENSED software (NetMHC 3.0 terms + Non-Profit OSL 3.0) and this
+# repository is PUBLIC - redistributing the binaries would breach the licence.
+# Obtain IEDB_NetChop-3.0.tar.gz separately and place it in docker/netchop/.
+# The Dockerfile and entrypoint.sh are ours and ARE tracked; the payload is not.
+docker/netchop/IEDB_NetChop-*.tar.gz
+docker/netchop/netchop-*/
+
+# Antigen-processing caches: rebuilt by the pipeline, too large to track.
+# source_proteins.fasta is a 27 MB UniProt download reproducible from
+# scripts/processing_fetch_source_proteins.py; the NetChop score dump is a
+# cache rebuilt by scripts/processing_evaluate_cleavage_model.py.
+data/interim/processing/source_proteins.fasta
+data/interim/processing/*.fasta
+data/interim/processing/netchop_cterm_scored_sites.txt.gz
+data/interim/week3/
+week3_colab_bundle.zip

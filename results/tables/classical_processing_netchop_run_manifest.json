@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-12-01T09:54:20+00:00",
+  "tool": "NetChop 3.1 (IEDB_NetChop-3.0 distribution)",
+  "container_image": "sparq/netchop:3.1",
+  "network_flag": "-v 0",
+  "network_intended": "Cterm-3.0",
+  "banner_line": "# -v       0                    [0] Cterm3.0 [1] 20S-3.0",
+  "threshold": 0.5,
+  "n_proteins_scored": 6066,
+  "n_positions_parsed": 138284,
+  "why_cterm_not_20S": "the Week 3 target is C-terminal cleavage derived from eluted ligands, which is what Cterm-3.0 was trained on; Week 2 used 20S because its target was in vitro all-bond digestion",
+  "overlap_caveat": "NetChop Cterm training data is not distributed and is described inconsistently; it may include MHC-I ligands present in this holdout. Verdict carried from Week 2: CANNOT_BE_ESTABLISHED",
+  "fasta_must_be_unwrapped": true,
+  "vendor_defect": "NetChop's FASTA reader inserts a spurious X residue at every line break in a wrapped sequence. This shifts all later positions by one and alters the scores around each break (P49720 position 60: 0.470 wrapped vs 0.864 unwrapped). Sequences are therefore written one per line. Detected by the residue-identity assertion in the join, which failed on 113,571 of 138,284 sites before the fix."
+}

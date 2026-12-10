@@ -1,0 +1,44 @@
+{
+  "generated_utc": "2026-12-01T09:19:52+00:00",
+  "target": "C-terminal proteasomal cleavage",
+  "positive_definition": "position of the last residue of an eluted ligand, located in its UniProt source protein",
+  "negative_definition": "position in the same proteins not observed as a ligand C-terminus",
+  "negative_caveat": "a negative means 'not observed as a ligand C-terminus', not 'not cleaved'; MS detection is partial, so the negative class carries unknown false negatives and measured precision is a floor",
+  "window": {
+    "upstream": 10,
+    "downstream": 10,
+    "total_residues": 20,
+    "pad_symbol": "X"
+  },
+  "peptide_length_filter": [
+    8,
+    14
+  ],
+  "negatives_per_positive": 1,
+  "class_balance_note": "negatives are sampled at a fixed ratio, so prevalence is artificial by construction and PPV is not a natural-prevalence estimate",
+  "split": {
+    "method": "by source protein, stable sha256 hash of accession",
+    "test_fraction": 0.2,
+    "seed": 20261201,
+    "rationale": "windows from the same protein overlap, so a peptide-level split leaks"
+  },
+  "row_accounting": {
+    "rows_read": 1281254,
+    "dropped_peptide_not_in_protein": 4571,
+    "ligands_mapped": 1135657,
+    "dropped_at_protein_cterminus": 12509,
+    "dropped_length_out_of_range": 53861,
+    "dropped_ambiguous_multiple_occurrence": 2077,
+    "dropped_no_accession": 49560,
+    "dropped_protein_not_retrieved": 20,
+    "dropped_not_positive": 22999
+  },
+  "output_counts": {
+    "train_pos": 273730,
+    "train_neg": 273693,
+    "train_proteins": 24503,
+    "test_pos": 69142,
+    "test_neg": 69142,
+    "test_proteins": 6066
+  }
+}

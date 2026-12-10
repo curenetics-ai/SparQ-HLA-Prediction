@@ -1,0 +1,64 @@
+{
+  "generated_utc": "2026-12-01T09:22:24+00:00",
+  "target": "C-terminal proteasomal cleavage",
+  "selected_model": "gradient_boosting",
+  "candidates": [
+    "logistic_regression",
+    "gradient_boosting"
+  ],
+  "features": {
+    "encoding": "one-hot",
+    "alphabet": "ACDEFGHIKLMNPQRSTVWYX",
+    "window_residues": 20,
+    "n_features": 420
+  },
+  "logistic_regression": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 400
+  },
+  "gradient_boosting": {
+    "n_estimators_ceiling": 4000,
+    "learning_rate": 0.08,
+    "num_leaves": 63,
+    "min_child_samples": 40,
+    "subsample": 0.9,
+    "colsample_bytree": 0.8,
+    "best_iteration": 2519
+  },
+  "validation_split": {
+    "method": "by source protein, sha256 of accession",
+    "fraction": 0.15,
+    "seed": 20261201
+  },
+  "validation_metrics": {
+    "logistic_regression": {
+      "auc": 0.8715927542277649,
+      "mcc": 0.59871534319134,
+      "sensitivity": 0.8402213738502139,
+      "specificity": 0.7563862768710446,
+      "ppv": 0.775229900002364,
+      "npv": 0.8256005817042816,
+      "accuracy": 0.7983038253606293,
+      "tp": 32793,
+      "fp": 9508,
+      "tn": 29521,
+      "fn": 6236
+    },
+    "gradient_boosting": {
+      "auc": 0.8934789278431561,
+      "mcc": 0.6371605721414717,
+      "sensitivity": 0.843039790924697,
+      "specificity": 0.7933331625201773,
+      "ppv": 0.8031194317654812,
+      "npv": 0.8348297338833617,
+      "accuracy": 0.8181864767224372,
+      "tp": 32903,
+      "fp": 8066,
+      "tn": 30963,
+      "fn": 6126
+    }
+  },
+  "threshold": 0.5,
+  "note": "threshold left at 0.5 and not tuned; tuning on validation and reporting on test would still be a fitted choice and is recorded as untuned for comparability with NetChop's own default"
+}
