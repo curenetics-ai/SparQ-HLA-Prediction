@@ -26,9 +26,9 @@ numbers that look fine and are wrong:
    a naive per-position bootstrap which would overstate precision.
 
 Outputs:
-    results/tables/netchop_cleavage_benchmark_by_proteasome_type.csv
-    results/tables/netchop_cleavage_benchmark_by_peptide.csv
-    results/tables/netchop_cleavage_joined_sites.csv
+    results/tables/processing_reference_stratified_metrics.csv
+    results/tables/processing_reference_per_peptide_metrics.csv
+    results/tables/processing_reference_joined_sites.csv
 
 Run from the project root:
     python ./scripts/evaluate_cleavage_benchmark.py
@@ -42,12 +42,12 @@ from pathlib import Path
 
 import numpy as np
 
-TASK_ROOT = Path(__file__).resolve().parents[1]   # totan_task/
-REPO_ROOT = Path(__file__).resolve().parents[2]   # repository root (Week 1 inputs)
+REPO_ROOT = Path(__file__).resolve().parents[1]   # repository root
+TASK_ROOT = REPO_ROOT                             # kept as an alias
 ROOT = TASK_ROOT                                  # this task's outputs
 LABELS = REPO_ROOT / "data" / "processed" / "cleavage" / "calis_2015_cleavage_site_labels.csv"
-PREDS = ROOT / "data" / "processed" / "cleavage" / "netchop_predictions.csv"
-ID_MAP = ROOT / "data" / "interim" / "calis_peptide_id_map.csv"
+PREDS = ROOT / "data" / "processed" / "processing" / "netchop_predictions.csv"
+ID_MAP = ROOT / "data" / "raw" / "reference_predictions" / "processing_reference" / "netchop" / "calis_peptide_id_map.csv"
 TABLES = ROOT / "results" / "tables"
 
 THRESHOLD = 0.5
@@ -239,7 +239,7 @@ def main() -> int:
     xmod = {r["peptide_name"] for r in joined
             if any(c not in "ACDEFGHIKLMNPQRSTVWY" for c in r["left_residue"])}
 
-    with (TABLES / "netchop_cleavage_joined_sites.csv").open(
+    with (TABLES / "processing_reference_joined_sites.csv").open(
             "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(joined[0].keys()))
         w.writeheader()
@@ -279,7 +279,7 @@ def main() -> int:
                 })
 
     fields = list(summary_rows[0].keys())
-    out = TABLES / "netchop_cleavage_benchmark_by_proteasome_type.csv"
+    out = TABLES / "processing_reference_stratified_metrics.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
@@ -301,7 +301,7 @@ def main() -> int:
             m = metrics(y, s)
             per_pep.append({"network": "20S", "proteasome_type": ptype,
                             "peptide_name": pep, **m})
-    with (TABLES / "netchop_cleavage_benchmark_by_peptide.csv").open(
+    with (TABLES / "processing_reference_per_peptide_metrics.csv").open(
             "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(per_pep[0].keys()))
         w.writeheader()

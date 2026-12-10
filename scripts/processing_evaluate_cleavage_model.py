@@ -19,12 +19,12 @@ Reported separately:
 Confidence intervals are a cluster bootstrap over SOURCE PROTEINS, because
 positions within one protein are not independent.
 
-Writes to totan_task/results/tables/:
-    week3_cleavage_model_vs_netchop.csv
-    week3_cleavage_model_scored_sites.csv.gz
+Writes to results/tables/:
+    classical_processing_vs_netchop.csv
+    classical_processing_scored_sites.csv.gz
 
 Run from the repository root:
-    python ./totan_task/scripts/week3_evaluate_cleavage_model.py
+    python ./scripts/processing_evaluate_cleavage_model.py
 """
 
 from __future__ import annotations
@@ -43,21 +43,21 @@ import numpy as np
 import joblib
 from sklearn.metrics import matthews_corrcoef, roc_auc_score
 
-TASK_ROOT = Path(__file__).resolve().parents[1]
+TASK_ROOT = Path(__file__).resolve().parents[1]   # repository root
 
-TEST = TASK_ROOT / "data/processed/week3/cleavage_sites_test.csv.gz"
-TRAIN = TASK_ROOT / "data/processed/week3/cleavage_sites_train.csv.gz"
-FASTA = TASK_ROOT / "data/interim/week3/source_proteins.fasta"
-MODEL = TASK_ROOT / "models/week3/cleavage_model.joblib"
+TEST = TASK_ROOT / "data/processed/processing/cleavage_sites_test.csv.gz"
+TRAIN = TASK_ROOT / "data/processed/processing/cleavage_sites_train.csv.gz"
+FASTA = TASK_ROOT / "data/interim/processing/source_proteins.fasta"
+MODEL = TASK_ROOT / "models/processing/classical_processing_cleavage_model.joblib"
 
-WORK = TASK_ROOT / "data/interim/week3"
-NETCHOP_FASTA = WORK / "week3_test_proteins.fasta"
-NETCHOP_RAW = WORK / "week3_netchop_cterm_scored_sites.txt.gz"
+WORK = TASK_ROOT / "data/interim/processing"
+NETCHOP_FASTA = WORK / "test_proteins.fasta"
+NETCHOP_RAW = WORK / "netchop_cterm_scored_sites.txt.gz"
 
 OUT_DIR = TASK_ROOT / "results/tables"
-OUT_METRICS = OUT_DIR / "week3_cleavage_model_vs_netchop.csv"
-OUT_SITES = OUT_DIR / "week3_cleavage_model_scored_sites.csv.gz"
-RUN_CONFIG = TASK_ROOT / "data/processed/week3/week3_netchop_run_config.json"
+OUT_METRICS = OUT_DIR / "classical_processing_vs_netchop.csv"
+OUT_SITES = OUT_DIR / "classical_processing_scored_sites.csv.gz"
+RUN_CONFIG = TASK_ROOT / "results/tables/classical_processing_netchop_run_manifest.json"
 
 IMAGE = "sparq/netchop:3.1"
 NETWORK_FLAG = "0"            # -v 0 = Cterm-3.0, per the binary's man page
@@ -166,7 +166,7 @@ def run_netchop(accessions: set[str], proteins: dict[str, str],
             cmd = ["docker", "run", "--rm",
                    "-v", f"{TASK_ROOT.as_posix()}:/work", IMAGE,
                    "netChop", "-t", f"{THRESHOLD:.6f}", "-v", NETWORK_FLAG,
-                   f"/work/data/interim/week3/{NETCHOP_FASTA.name}"]
+                   f"/work/data/interim/processing/{NETCHOP_FASTA.name}"]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             if proc.returncode != 0:
                 sys.exit(f"NetChop failed on chunk {ci+1}:\n{proc.stderr[:1500]}")

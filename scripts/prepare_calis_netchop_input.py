@@ -20,8 +20,8 @@ Why this script exists rather than feeding the CSV straight in:
    truth, not to the predictor.
 
 Outputs:
-    data/interim/calis_peptides.fasta
-    data/interim/calis_peptide_id_map.csv
+    data/raw/reference_predictions/processing_reference/netchop/calis_peptides.fasta
+    data/raw/reference_predictions/processing_reference/netchop/calis_peptide_id_map.csv
 
 Run from the project root:
     python ./scripts/prepare_calis_netchop_input.py
@@ -33,11 +33,11 @@ import csv
 import sys
 from pathlib import Path
 
-TASK_ROOT = Path(__file__).resolve().parents[1]   # totan_task/
-REPO_ROOT = Path(__file__).resolve().parents[2]   # repository root (Week 1 inputs)
+REPO_ROOT = Path(__file__).resolve().parents[1]   # repository root
+TASK_ROOT = REPO_ROOT                             # kept as an alias
 ROOT = TASK_ROOT                                  # this task's outputs
 LABELS = REPO_ROOT / "data" / "processed" / "cleavage" / "calis_2015_cleavage_site_labels.csv"
-OUT_DIR = ROOT / "data" / "interim"
+OUT_DIR = ROOT / "data" / "raw" / "reference_predictions" / "processing_reference" / "netchop"
 FASTA = OUT_DIR / "calis_peptides.fasta"
 ID_MAP = OUT_DIR / "calis_peptide_id_map.csv"
 

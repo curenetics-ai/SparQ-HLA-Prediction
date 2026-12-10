@@ -29,12 +29,12 @@ Two things count against the in-house model here and are not corrected:
   * Its target was C-terminal cleavage from ligands. CALIS labels every internal
     bond from in vitro digestion. Related, but not the same question.
 
-Writes to totan_task/results/tables/:
-    week3_calis_crosscheck.csv
-    week3_calis_scored_sites.csv
+Writes to results/tables/:
+    classical_processing_calis_crosscheck.csv
+    classical_processing_calis_scored_sites.csv
 
 Run from the repository root:
-    python ./totan_task/scripts/week3_evaluate_on_calis.py
+    python ./scripts/processing_evaluate_on_calis.py
 """
 
 from __future__ import annotations
@@ -50,17 +50,17 @@ import numpy as np
 import joblib
 from sklearn.metrics import matthews_corrcoef, roc_auc_score
 
-TASK_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
+TASK_ROOT = REPO_ROOT
 
 LABELS = REPO_ROOT / "data/processed/cleavage/calis_2015_cleavage_site_labels.csv"
-NETCHOP = TASK_ROOT / "data/processed/cleavage/netchop_predictions.csv"
-MODEL = TASK_ROOT / "models/week3/cleavage_model.joblib"
-BUILD_REPORT = TASK_ROOT / "data/processed/week3/cleavage_dataset_build_report.json"
+NETCHOP = TASK_ROOT / "data/processed/processing/netchop_predictions.csv"
+MODEL = TASK_ROOT / "models/processing/classical_processing_cleavage_model.joblib"
+BUILD_REPORT = TASK_ROOT / "data/processed/processing/cleavage_dataset_build_report.json"
 
 OUT_DIR = TASK_ROOT / "results/tables"
-OUT_METRICS = OUT_DIR / "week3_calis_crosscheck.csv"
-OUT_SITES = OUT_DIR / "week3_calis_scored_sites.csv"
+OUT_METRICS = OUT_DIR / "classical_processing_calis_crosscheck.csv"
+OUT_SITES = OUT_DIR / "classical_processing_calis_scored_sites.csv"
 
 PAD = "X"
 THRESHOLD = 0.5

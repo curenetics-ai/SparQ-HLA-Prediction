@@ -18,13 +18,13 @@ The split is by SOURCE PROTEIN, not by peptide. A cleavage model reads a window
 of residues around a position, so two ligands from the same protein region give
 near-identical windows. Splitting by peptide would leak.
 
-Writes to totan_task/data/processed/week3/:
+Writes to data/processed/processing/:
     cleavage_sites_train.csv.gz
     cleavage_sites_test.csv.gz
     cleavage_dataset_build_report.json
 
 Run from the repository root:
-    python ./totan_task/scripts/week3_build_cleavage_dataset.py
+    python ./scripts/processing_build_cleavage_dataset.py
 """
 
 from __future__ import annotations
@@ -39,14 +39,14 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-TASK_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
+TASK_ROOT = REPO_ROOT
 
-FASTA = TASK_ROOT / "data/interim/week3/source_proteins.fasta"
+FASTA = TASK_ROOT / "data/interim/processing/source_proteins.fasta"
 ELUTION = REPO_ROOT / "data/processed/elution/iedb_hla_i_elution_train.csv.gz"
 ELUTION_HOLDOUT = REPO_ROOT / "data/processed/elution/iedb_hla_i_elution_holdout_netmhcpan_disjoint.csv.gz"
 
-OUT_DIR = TASK_ROOT / "data/processed/week3"
+OUT_DIR = TASK_ROOT / "data/processed/processing"
 TRAIN_OUT = OUT_DIR / "cleavage_sites_train.csv.gz"
 TEST_OUT = OUT_DIR / "cleavage_sites_test.csv.gz"
 REPORT = OUT_DIR / "cleavage_dataset_build_report.json"
@@ -103,7 +103,7 @@ def window(seq: str, pos: int) -> str:
 
 def main() -> int:
     if not FASTA.exists():
-        sys.exit(f"missing {FASTA} - run week3_fetch_source_proteins.py first")
+        sys.exit(f"missing {FASTA} - run processing_fetch_source_proteins.py first")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rng = random.Random(SEED)
 

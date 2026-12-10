@@ -20,11 +20,11 @@ The benchmark uses 20S. C-term is also run, so the decision can be shown rather
 than asserted, and so the two can be compared in the write-up.
 
 Outputs (one row per peptide position per network):
-    data/processed/cleavage/netchop_predictions.csv
-    data/processed/cleavage/netchop_run_config.json
+    data/processed/processing/netchop_predictions.csv
+    results/tables/processing_reference_setup_manifest.json
 
 Run from the project root (Docker must be running):
-    python ./scripts/run_netchop_benchmark.py
+    python ./scripts/run_processing_reference.py
 """
 
 from __future__ import annotations
@@ -38,14 +38,14 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-TASK_ROOT = Path(__file__).resolve().parents[1]   # totan_task/
-REPO_ROOT = Path(__file__).resolve().parents[2]   # repository root (Week 1 inputs)
+REPO_ROOT = Path(__file__).resolve().parents[1]   # repository root
+TASK_ROOT = REPO_ROOT                             # kept as an alias
 ROOT = TASK_ROOT                                  # this task's outputs
-FASTA = ROOT / "data" / "interim" / "calis_peptides.fasta"
-ID_MAP = ROOT / "data" / "interim" / "calis_peptide_id_map.csv"
-OUT_DIR = ROOT / "data" / "processed" / "cleavage"
+FASTA = ROOT / "data" / "raw" / "reference_predictions" / "processing_reference" / "netchop" / "calis_peptides.fasta"
+ID_MAP = ROOT / "data" / "raw" / "reference_predictions" / "processing_reference" / "netchop" / "calis_peptide_id_map.csv"
+OUT_DIR = ROOT / "data" / "processed" / "processing"
 PRED_CSV = OUT_DIR / "netchop_predictions.csv"
-CONFIG_JSON = OUT_DIR / "netchop_run_config.json"
+CONFIG_JSON = OUT_DIR / "processing_reference_setup_manifest.json"
 
 IMAGE = "sparq/netchop:3.1"
 THRESHOLD = "0.500000"
@@ -69,7 +69,7 @@ def run_netchop(v_value: str) -> str:
         "-v", f"{ROOT}:/work",
         IMAGE,
         "netChop", "-t", THRESHOLD, "-v", v_value,
-        "/work/data/interim/calis_peptides.fasta",
+        "/work/data/raw/reference_predictions/processing_reference/netchop/calis_peptides.fasta",
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:

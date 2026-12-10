@@ -18,14 +18,14 @@ also sees.
 The validation split is carved out of training BY PROTEIN, for the same reason
 the test split is: windows from one protein overlap.
 
-Writes to totan_task/models/week3/:
+Writes to models/processing/:
     cleavage_model.joblib
     cleavage_model_config.json
     validation_metrics.csv
     logreg_position_weights.csv
 
 Run from the repository root:
-    python ./totan_task/scripts/week3_train_cleavage_model.py
+    python ./scripts/processing_train_cleavage_model.py
 """
 
 from __future__ import annotations
@@ -45,11 +45,11 @@ from sklearn.metrics import matthews_corrcoef, roc_auc_score
 import joblib
 import lightgbm as lgb
 
-TASK_ROOT = Path(__file__).resolve().parents[1]
+TASK_ROOT = Path(__file__).resolve().parents[1]   # repository root
 
-TRAIN = TASK_ROOT / "data/processed/week3/cleavage_sites_train.csv.gz"
-BUILD_REPORT = TASK_ROOT / "data/processed/week3/cleavage_dataset_build_report.json"
-OUT_DIR = TASK_ROOT / "models/week3"
+TRAIN = TASK_ROOT / "data/processed/processing/cleavage_sites_train.csv.gz"
+BUILD_REPORT = TASK_ROOT / "data/processed/processing/cleavage_dataset_build_report.json"
+OUT_DIR = TASK_ROOT / "models/processing"
 
 ALPHABET = "ACDEFGHIKLMNPQRSTVWY" + "X"
 AA_INDEX = {a: i for i, a in enumerate(ALPHABET)}
@@ -111,7 +111,7 @@ def metrics(y, score, threshold=0.5) -> dict:
 
 def main() -> int:
     if not TRAIN.exists():
-        sys.exit(f"missing {TRAIN} - run week3_build_cleavage_dataset.py first")
+        sys.exit(f"missing {TRAIN} - run processing_build_cleavage_dataset.py first")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     print("Loading training sites")
@@ -165,9 +165,9 @@ def main() -> int:
 
     joblib.dump({"model": model, "alphabet": ALPHABET,
                  "n_symbols": N_SYM, "kind": best},
-                OUT_DIR / "cleavage_model.joblib")
+                OUT_DIR / "classical_processing_cleavage_model.joblib")
 
-    with (OUT_DIR / "validation_metrics.csv").open("w", newline="",
+    with (OUT_DIR / "classical_processing_validation_metrics.csv").open("w", newline="",
                                                    encoding="utf-8") as fh:
         cols = ["model", "auc", "mcc", "sensitivity", "specificity", "ppv",
                 "npv", "accuracy", "tp", "fp", "tn", "fn"]
@@ -181,7 +181,7 @@ def main() -> int:
     build = json.loads(BUILD_REPORT.read_text(encoding="utf-8"))
     up = build["window"]["upstream"]
     coefs = lr.coef_.ravel()
-    with (OUT_DIR / "logreg_position_weights.csv").open("w", newline="",
+    with (OUT_DIR / "classical_processing_position_weights.csv").open("w", newline="",
                                                         encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["position_label", "offset_from_bond", "residue", "weight"])
@@ -191,7 +191,7 @@ def main() -> int:
             for a in ALPHABET:
                 w.writerow([label, offset, a, f"{coefs[p * N_SYM + AA_INDEX[a]]:.6f}"])
 
-    (OUT_DIR / "cleavage_model_config.json").write_text(json.dumps({
+    (OUT_DIR / "classical_processing_model_manifest.json").write_text(json.dumps({
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime()),
         "target": "C-terminal proteasomal cleavage",
         "selected_model": best,

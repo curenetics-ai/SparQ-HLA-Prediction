@@ -9,15 +9,15 @@ on both sides of that bond. Those downstream residues exist only in the parent
 protein, so every ligand must be located inside its source sequence.
 
 Writes:
-    data/interim/week3/source_protein_accessions.txt
-    data/interim/week3/source_proteins.fasta
-    data/interim/week3/source_proteins_fetch_state.json
+    data/interim/processing/source_protein_accessions.txt
+    data/interim/processing/source_proteins.fasta
+    data/interim/processing/source_proteins_fetch_state.json
 
 The fetch is resumable: accessions already present in the FASTA are skipped, so
 re-running after an interruption continues where it stopped.
 
 Run from the repository root:
-    python ./totan_task/scripts/week3_fetch_source_proteins.py
+    python ./scripts/processing_fetch_source_proteins.py
 """
 
 from __future__ import annotations
@@ -32,8 +32,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-TASK_ROOT = Path(__file__).resolve().parents[1]      # totan_task/
-REPO_ROOT = Path(__file__).resolve().parents[2]      # repository root
+REPO_ROOT = Path(__file__).resolve().parents[1]      # repository root
+TASK_ROOT = REPO_ROOT                                # kept as an alias
 
 ELUTION = [
     REPO_ROOT / "data/processed/elution/iedb_hla_i_elution_train.csv.gz",
@@ -41,7 +41,7 @@ ELUTION = [
     REPO_ROOT / "data/processed/elution/iedb_hla_i_elution_holdout.csv.gz",
 ]
 
-OUT_DIR = TASK_ROOT / "data/interim/week3"
+OUT_DIR = TASK_ROOT / "data/interim/processing"
 ACC_FILE = OUT_DIR / "source_protein_accessions.txt"
 FASTA = OUT_DIR / "source_proteins.fasta"
 STATE = OUT_DIR / "source_proteins_fetch_state.json"

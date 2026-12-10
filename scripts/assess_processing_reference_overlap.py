@@ -21,8 +21,8 @@ described inconsistently (SYFPEITHI/MHCPEP, which contain HIV ligands, versus
 confirmed nor excluded. That asymmetry is itself a reason to benchmark on 20S.
 
 Outputs:
-    results/tables/netchop_calis_overlap_assessment.csv
-    results/tables/netchop_calis_source_protein_inventory.csv
+    results/tables/processing_reference_overlap_summary.csv
+    results/tables/processing_reference_source_inventory.csv
 
 Run from the project root:
     python ./scripts/assess_netchop_calis_overlap.py
@@ -34,10 +34,10 @@ import csv
 import sys
 from pathlib import Path
 
-TASK_ROOT = Path(__file__).resolve().parents[1]   # totan_task/
-REPO_ROOT = Path(__file__).resolve().parents[2]   # repository root (Week 1 inputs)
+REPO_ROOT = Path(__file__).resolve().parents[1]   # repository root
+TASK_ROOT = REPO_ROOT                             # kept as an alias
 ROOT = TASK_ROOT                                  # this task's outputs
-ID_MAP = ROOT / "data" / "interim" / "calis_peptide_id_map.csv"
+ID_MAP = ROOT / "data" / "raw" / "reference_predictions" / "processing_reference" / "netchop" / "calis_peptide_id_map.csv"
 TABLES = ROOT / "results" / "tables"
 
 # Source proteins of the CALIS 2015 Table S1 peptides, per the article: HIV-1
@@ -85,7 +85,7 @@ def main() -> int:
         peptides = list(csv.DictReader(fh))
 
     # Inventory of what is actually being evaluated.
-    inv = TABLES / "netchop_calis_source_protein_inventory.csv"
+    inv = TABLES / "processing_reference_source_inventory.csv"
     with inv.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=[
             "peptide_name", "netchop_id", "sequence_length", "n_internal_bonds",
@@ -139,7 +139,7 @@ def main() -> int:
             ),
         })
 
-    out = TABLES / "netchop_calis_overlap_assessment.csv"
+    out = TABLES / "processing_reference_overlap_summary.csv"
     with out.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
