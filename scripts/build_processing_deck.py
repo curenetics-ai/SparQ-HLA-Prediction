@@ -199,7 +199,7 @@ S.append(f"""
   <div class="ck"><i style="background:{GREEN}"></i><div class="t">Position alignment</div>
     <div class="d">Residue identity asserted at all <b style="color:{INK}">138,284</b> join points. This check caught the NetChop FASTA defect.</div></div>
   <div class="ck"><i style="background:{GOLD}"></i><div class="t">Residual window leak</div>
-    <div class="d"><b style="color:{INK}">4,416 / 138,284 (3.21%)</b> test windows recur verbatim in training &mdash; homologues and shared domains. All results reported twice.</div></div>
+    <div class="d"><b style="color:{INK}">4,591 / 138,284 (3.32%)</b> test windows recur verbatim in training &mdash; homologues and shared domains. All results reported twice.</div></div>
   <div class="ck"><i style="background:{GOLD}"></i><div class="t">Artificial prevalence</div>
     <div class="d">Negatives sampled 1:1 within the same proteins. PPV is not a natural-prevalence estimate.</div></div>
 </div>
@@ -240,7 +240,7 @@ S.append(f"""
     <tr><td class="w">All 138,284 sites</td><td class="n" style="text-align:right">0.8949</td><td class="n" style="text-align:right">0.8167</td></tr>
     <tr><td class="w">Windows unseen in train (96.8%)</td><td class="n" style="text-align:right">0.8945</td><td class="n" style="text-align:right">0.8174</td></tr>
   </table>
-  <div class="note">The margin is not an artefact of the 3.21% repeated windows &mdash; removing
+  <div class="note">The margin is not an artefact of the 3.32% repeated windows &mdash; removing
   them moves the in-house figure by 0.0004.</div>
 </div>
 <div style="flex:1">
@@ -448,12 +448,26 @@ def main() -> int:
     src = tmp / "deck.html"
     src.write_text(html, encoding="utf-8")
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    if OUT_PDF.exists():
-        OUT_PDF.unlink()
-    subprocess.run([chrome(), "--headless", "--disable-gpu", "--no-sandbox",
-                    f"--print-to-pdf={OUT_PDF}", "--no-pdf-header-footer",
+
+    # Render to a temp file and move it into place only on success, so a
+    # Chrome failure cannot leave the repo with the committed deck deleted.
+    staged = tmp / "deck.pdf"
+    # "--headless=new" matters: the old "--headless" contends for the default
+    # user profile and hangs until the timeout when Chrome is already running.
+    subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-sandbox",
+                    f"--print-to-pdf={staged}", "--no-pdf-header-footer",
                     "--virtual-time-budget=6000", src.as_uri()],
                    check=True, capture_output=True, timeout=240)
+
+    if not staged.exists() or staged.stat().st_size == 0:
+        print("deck render produced no output; leaving the existing PDF alone")
+        return 1
+    # A truncated render is worse than a stale one: require the EOF marker.
+    if not staged.read_bytes().rstrip().endswith(b"%%EOF"):
+        print("deck render is truncated; leaving the existing PDF alone")
+        return 1
+
+    shutil.move(str(staged), str(OUT_PDF))
     print(f"wrote {OUT_PDF}  ({OUT_PDF.stat().st_size:,} bytes, {len(S)} slides)")
     return 0
 

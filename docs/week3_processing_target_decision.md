@@ -20,14 +20,67 @@ producing a fragment whose C-terminus can be loaded onto MHC class I.
 Week 2 scored **every internal bond** of a peptide against in vitro digestion
 data. That target cannot be trained on:
 
-- The only data of that kind available is CALIS 2015 — **16 peptides, 736
-  labels**. That is far too small to train any model on.
+- The only data of that kind **assembled by this project** is CALIS 2015 —
+  **16 peptides, 736 labels**. That is far too small to train any model on.
 - It is the Week 2 benchmark holdout. Training on it would destroy the only
   evaluation set the processing arm has.
+
+**Correction, 2026-12-10.** An earlier phrasing of the first point implied CALIS
+was the only in vitro digestion dataset in existence. That is false, and the
+claim is withdrawn. Weeder et al. aggregated **35** published in vitro digestion
+studies when building pepsickle. What is true is narrower: CALIS is the only such
+dataset *this project assembled in Week 1*, and no survey of the others was
+carried out. Whether to widen the independent evaluation set by pulling in more
+of those 35 is an open question for the team, and would materially strengthen
+§10's cross-check.
+
+**Prior art that should have been cited.** pepsickle (Weeder, Lin et al.,
+*Bioinformatics* 37(21):3723–3733, 2021, doi:10.1093/bioinformatics/btab628)
+builds a proteasomal cleavage predictor from **357,253 eluted-ligand C-termini** —
+that is assumption A1 below, published in 2021 and independently validated. The
+A1 bridge is therefore established practice rather than a novel step by this
+project, which strengthens the justification; but it also means pepsickle is a
+reference this arm should be compared against, not just NetChop. It was not found
+before the model was built. Registered here as an omission.
 
 So the two weeks use two different targets, deliberately. Week 2 measured a
 reference tool against in vitro digestion. Week 3 trains a model on the data that
 exists at scale, and CALIS is kept untouched as an independent check.
+
+### The project README's warning, answered directly
+
+`README.md` §303 states:
+
+> *"Purified binding assays, eluted ligands and in-vitro cleavage annotations are
+> not interchangeable labels. They must be evaluated with metrics and biological
+> interpretations appropriate to each task."*
+
+This arm trains on one of those label types and tests on another, so the warning
+lands squarely on it and has not previously been answered in writing. The answer
+has two halves, and only the first is comfortable.
+
+**Where the warning is respected.** The labels are *not* treated as
+interchangeable. An eluted ligand is not used as a cleavage observation whole —
+only its **C-terminus** is, because that single bond is the one the proteasome
+demonstrably severed. The N-terminus is explicitly discarded (A2), since
+aminopeptidase trimming means the observed start is downstream of the true cut.
+The ligand itself is used once, to locate a position, and then thrown away; what
+the model sees is a window of *protein*. This is a transformation between label
+types, with a stated physical warrant, not an equivalence.
+
+**Where the warning still bites, and is not resolved.** A ligand exists only if
+it was cut **and** transported **and** bound **and** detected. So a positive
+label is a conjunction of four events, and the model cannot tell which one it is
+learning. §11's motif analysis makes this concrete: the residues the model
+favours at P1 are simultaneously the β5 chymotrypsin-like preference *and* the
+MHC class I F-pocket anchor preference. The two cannot be separated from these
+labels. That is exactly the failure mode the README warns about, it is measured
+rather than denied, and it is why §10's independent in vitro check exists and why
+this arm's conclusion is stated more narrowly than its headline AUC would allow.
+
+**What would settle it.** Evaluating on in vitro digestion data large enough to
+support it — which means going beyond CALIS's 16 peptides to some of the 35
+studies noted above. Not done, and recommended.
 
 ---
 

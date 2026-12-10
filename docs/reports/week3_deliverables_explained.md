@@ -513,7 +513,7 @@ correct and the implementation still wrong.
 
 ### The residual leak that protein-level splitting cannot catch
 
-**4,416 of 138,284 test windows (3.21%) appear verbatim in the training set.**
+**4,591 of 138,284 test windows (3.32%) appear verbatim in the training set.**
 
 These are identical 20-residue spans occurring in *different* proteins —
 homologues, paralogues and shared structural domains. Protein-level splitting
@@ -1414,7 +1414,7 @@ Four rows — two subsets × two methods — and 24 columns:
 | MCC | **0.6432** | 0.4969 |
 | PPV | **0.7997** | 0.7194 |
 
-Removing the 3.21% of windows that also appear in training moves AUC by **0.0004**.
+Removing the 3.32% of windows that also appear in training moves AUC by **0.0004**.
 The homologue overlap is not driving the result.
 
 ## D10.6 How to read the confusion matrices
@@ -1545,7 +1545,7 @@ chemistry. The in-house model's margin comes from the harder cases in between, n
 from the clear ones.
 
 Note also `window_seen_in_train = 1` on row 2 — that 20-mer appears in training in a
-different protein. This is one of the 4,416 cases, and it is why D10 reports the
+different protein. This is one of the 4,591 cases, and it is why D10 reports the
 unseen-window subset separately.
 
 ## D11.5 What it proves

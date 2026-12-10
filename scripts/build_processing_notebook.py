@@ -737,7 +737,7 @@ print("\nThe intervals do not overlap, and are nowhere near overlapping.")
 ''')
 
 code(r'''
-# 4,416 of the 138,284 holdout windows (3.21%) are byte-identical to a window
+# 4,591 of the 138,284 holdout windows (3.32%) are byte-identical to a window
 # somewhere in training - different proteins can share a 20-residue stretch, and
 # the protein-level split cannot prevent that. If the margin came from those,
 # dropping them would collapse it. This is the test of whether it does.

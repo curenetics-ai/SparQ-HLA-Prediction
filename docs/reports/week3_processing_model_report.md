@@ -82,6 +82,29 @@ elution labels *presentation*, not cleavage.
 So the target had to be defined so that the large dataset would yield cleavage
 labels.
 
+**Disclosure, added 2026-12-10: the two elution pools were merged.** The build
+script reads *both* `iedb_hla_i_elution_train.csv.gz` and
+`iedb_hla_i_elution_holdout_netmhcpan_disjoint.csv.gz` into a single pool:
+1,189,439 + 91,815 = **1,281,254**, which is exactly the `rows_read` figure in
+the build report. The binding arm's reference-disjoint holdout — built at a cost
+of 205,225 exclusions specifically so that NetMHCpan could be benchmarked on data
+it had not seen — was therefore absorbed into this arm's *training* set.
+
+This was not recorded at the time and is registered here as an unplanned
+decision rather than defended as a designed one. Three things follow:
+
+1. For *this* arm it is defensible. The holdout's disjointness was constructed
+   against NetMHCpan's binding training data, which has no bearing on whether a
+   cleavage model has seen those source proteins. The protein-level split in §3.6
+   is what governs leakage here, and it is verified independently.
+2. It is **not** defensible to then quote this arm's holdout as
+   "reference-disjoint". It is not. NetChop C-term's training corpus is
+   undisclosed and the overlap is unquantifiable — a caveat already carried from
+   Week 2 and restated in §5.
+3. Anyone later wanting a joint benchmark across both arms on a common
+   reference-disjoint set cannot use this arm's split to do it. That needs
+   flagging before the two arms are compared.
+
 ### 2.2 Target
 
 > **C-terminal proteasomal cleavage.** Given a position in a source protein,
@@ -272,8 +295,8 @@ artificial by construction and PPV is not a natural-prevalence estimate.
 
 The zero was **verified after the build, not assumed**.
 
-**A residual leak that protein-level splitting cannot catch.** 4,416 of 138,284
-test windows (3.21%) appear verbatim in the training set — identical 20-residue
+**A residual leak that protein-level splitting cannot catch.** 4,591 of 138,284
+test windows (3.32%) appear verbatim in the training set — identical 20-residue
 spans occurring in different proteins, from homologues, paralogues and shared
 domains. All results are therefore reported twice: all sites, and sites whose
 exact window never appears in training.
@@ -427,7 +450,7 @@ minutes and nothing about it changes between reruns of the evaluation.
 | MCC | **0.6432** | 0.4969 |
 | PPV | **0.7997** | 0.7194 |
 
-Removing the 3.21% of windows that also appear in training moves AUC by 0.0004.
+Removing the 3.32% of windows that also appear in training moves AUC by 0.0004.
 The homologue overlap is not driving the result.
 
 **On this evaluation the in-house model wins decisively**, by 0.078 AUC, with
@@ -494,7 +517,7 @@ to be violated.
 **A related leak the split could not catch.** GAG (P04591, 500 aa) is in *train*;
 Gag-Pol (P04585, 1,435 aa) is in *test*. They share their first **434 residues**.
 Distinct accessions, so the SHA-256 accession hash separated them cleanly while
-the sequence crossed the split — a concrete instance of the 3.21% verbatim-window
+the sequence crossed the split — a concrete instance of the 3.32% verbatim-window
 overlap reported in §3.6.
 
 This evaluation was not requested in the Week 3 plan. It was run because the
