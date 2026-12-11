@@ -227,7 +227,13 @@ def main() -> None:
     train_npz = OUTPUT_DIR / f"binding_qnn_{k}_train.npz"
     holdout_npz = OUTPUT_DIR / f"binding_qnn_{k}_holdout.npz"
     common_npz = OUTPUT_DIR / f"binding_qnn_{k}_holdout_netmhcpan_common.npz"
-    for path, X, rows in [
+
+
+    #potential issue!
+    # FIX: Original loop attempted to unpack 4 values into 3 variables.
+    # Added X_maxabs to resolve the ValueError during dataset export.
+    #for path, X, rows in [
+    for path, X, X_maxabs, rows in [    
         (train_npz, X_train, X_train_maxabs, train_rows),
         (holdout_npz, X_holdout, X_holdout_maxabs, holdout_rows),
         (common_npz, X_common, X_holdout_maxabs[common_indices], common_rows),
