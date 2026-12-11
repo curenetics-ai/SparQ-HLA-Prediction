@@ -1,0 +1,83 @@
+{
+  "project": "SparQ-HLA-Prediction",
+  "experiment": "Week 4 HLA-I binding numerical feature export for quantum/classical experiments",
+  "status": "prepared_input_representation_not_quantum_model_or_matched_control",
+  "prediction_target": "binary outcomes derived from experimentally measured peptide-HLA class I binding assays",
+  "not_prediction_targets": [
+    "natural peptide presentation / eluted-ligand detection",
+    "T-cell immunogenicity",
+    "clinical immunotherapy response"
+  ],
+  "source_feature_generator": "scripts/train_classical_binding.py:make_features",
+  "source_dataset_loader": "scripts/train_classical_binding.py:load_dataset",
+  "training_file": "data\\processed\\binding\\iedb_2chain_train.csv",
+  "training_sha256": "3978ce107c1bc667d60bbb5629c73c21aba788c230a39663dedd0855353e0e02",
+  "holdout_file": "data\\processed\\binding\\iedb_2chain_holdout_netmhcpan_disjoint.csv",
+  "holdout_sha256": "4060de901aaee2a62779d4fca0e5d213321e8fba435310792d8109737600751a",
+  "training_rows": 25942,
+  "training_unique_peptides": 11541,
+  "training_positive": 9345,
+  "training_negative": 16597,
+  "holdout_rows": 3299,
+  "holdout_unique_peptides": 2198,
+  "holdout_positive": 1847,
+  "holdout_negative": 1452,
+  "shared_train_holdout_peptide_sequences": 0,
+  "original_sparse_feature_dimensions": 22152,
+  "selection": {
+    "method": "SelectKBest(score_func=chi2)",
+    "selected_feature_count": 320,
+    "fit_scope": "training split only, after grouped-CV model/feature-count selection",
+    "label_used_for_feature_selection": "training binary_label only",
+    "selected_feature_names_file": "results\\tables\\binding_qnn_320_feature_names.csv"
+  },
+  "scaling": {
+    "method": "MaxAbsScaler fitted on training selected features",
+    "raw_scaled_values_key": "X_maxabs",
+    "shared_model_input_key": "X",
+    "shared_model_input_postprocessing": "clip X_maxabs to [0, 1]; apply identically to the classical control and quantum adapter",
+    "quantum_angle_adapter": "theta = pi * X after clipping to [0, 1]; provisional only",
+    "holdout_values_above_training_max_clipped": 0
+  },
+  "row_identity_fields": [
+    "peptide",
+    "hla_allele",
+    "locus",
+    "peptide_length"
+  ],
+  "label_encoding": {
+    "0": "experimentally classified non-binder",
+    "1": "experimentally classified binder"
+  },
+  "matrix_format": "NumPy compressed NPZ; X float32, y int8, string row identifiers and feature_names",
+  "shapes": {
+    "X_train": [
+      25942,
+      320
+    ],
+    "X_holdout": [
+      3299,
+      320
+    ],
+    "X_holdout_netmhcpan_common": [
+      3285,
+      320
+    ]
+  },
+  "outputs": {
+    "train_npz": "data\\processed\\binding\\qnn_features\\binding_qnn_320_train.npz",
+    "holdout_npz": "data\\processed\\binding\\qnn_features\\binding_qnn_320_holdout.npz",
+    "holdout_netmhcpan_common_npz": "data\\processed\\binding\\qnn_features\\binding_qnn_320_holdout_netmhcpan_common.npz",
+    "preprocessor_joblib": "models\\binding\\binding_qnn_320_preprocessor.joblib",
+    "feature_names_csv": "results\\tables\\binding_qnn_320_feature_names.csv"
+  },
+  "provisional_qubit_mapping": {
+    "planning_floor_qubits": 40,
+    "features_per_block": 40,
+    "conceptual_reupload_blocks_for_320_features": 8,
+    "warning": "This is a data-layout proposal only. Final mapping depends on the quantum team's confirmed encoding and circuit specification."
+  },
+  "created_at_utc": "2026-12-11T09:13:12.162807+00:00",
+  "random_state_recorded": 42,
+  "scientific_note": "These arrays encode measured peptide-HLA binding examples only. Eluted-ligand identification, natural presentation and T-cell immunogenicity are distinct outcomes."
+}
