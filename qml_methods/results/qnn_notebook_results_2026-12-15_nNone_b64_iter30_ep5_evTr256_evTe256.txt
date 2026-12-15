@@ -1,0 +1,54 @@
+QNN Amplitude-Encoding Evaluation Summary
+================================================
+Notebook: qnn_notebook.ipynb
+Timestamp: 2026-12-15T16:41:48
+Run label: None
+Control tag: nNone_b64_iter30_ep5_evTr256_evTe256
+Plot file: qnn_notebook_results_2026-12-15_nNone_b64_iter30_ep5_evTr256_evTe256.png
+Simulator / estimator: N/A
+Qubits: 9
+atol: 1e-12
+Seed: 42
+Trained params: 18
+
+Training & Quick-Test Controls
+------------------------------
+quick_test_samples: None
+quick_batch_size: 64
+quick_maxiter: 30
+quick_epochs: 5
+batch_size: 25942
+num_epochs: 1
+
+Evaluation Slice Controls
+------------------------------
+max_eval_train_samples: 256
+max_eval_test_samples: 256
+
+Training Results
+--------------------
+Samples: 256 / 25942
+Accuracy: 30.08%
+Expectation range: [-0.0655, 0.2282]
+
+Test Results
+--------------------
+Samples: 256 / 3299
+Accuracy: 53.91%
+Expectation range: [-0.0906, 0.1399]
+
+Optimisation Summary
+--------------------
+Evaluations: 60900
+Initial: 1.001767
+Final: 0.965005
+Min: 0.262889
+Loss sparkline: ***++-+==*++*:+-++*+++*:+**+*:*-+*++*-=:*
+
+Additional Test Metrics
+--------------------
+ROC-AUC: 0.5294
+PR-AUC: 0.5519
+Positive prevalence: 0.5469
+MCC: 0.0580
+F1-score: 0.6040
