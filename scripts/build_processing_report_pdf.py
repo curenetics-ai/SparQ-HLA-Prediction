@@ -45,6 +45,9 @@ REPORTS = [
     (DOCS / "reports" / "week2_processing_report.md",
      DOCS / "reports" / "Week2_Antigen_Processing_Benchmark_Report.pdf",
      "Week 2 Antigen-Processing Benchmark Report"),
+    (DOCS / "processing_data_preparation_and_encoding.md",
+     DOCS / "reports" / "Processing_Data_Preparation_and_Encoding.pdf",
+     "Antigen-Processing Arm - Data Preparation and Feature Encoding"),
 ]
 
 CHROME_CANDIDATES = [

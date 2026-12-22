@@ -41,9 +41,18 @@ totan_task/
 ## Read in this order
 
 1. `reports/Week2_Antigen_Processing_Benchmark_Report.pdf` — the whole thing, 11 pages
-2. `docs/week2_processing_reference_decision.md` — why NetChop, and why the 20S network
+2. `docs/week2_processing_reference.md` — why NetChop, and why the 20S network
 3. `docs/week2_processing_input_target.md` — what is predicted, and the position-L join
 4. `docs/week2_processing_results_and_scope.md` — results, overlap, limitations
+
+For the Week 3 in-house model rather than the Week 2 benchmark:
+
+- `docs/processing_data_preparation_and_encoding.md` — **the feature encoding
+  (positional one-hot, 420 features) and the preprocessing script**, with file locations
+  and the full row accounting
+- `docs/reports/week3_processing_model_report.md` — results, metrics and intervals
+- `notebooks/Week3_Processing_Walkthrough.ipynb` — the whole pipeline, narrated and
+  runnable
 
 ## Reproducing
 
